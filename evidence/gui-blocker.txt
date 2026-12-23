@@ -1,0 +1,13 @@
+Status: BLOCKED (visible Tk input, layout and tray).
+The Tk module is available, but there is no existing DISPLAY.
+
+Both the installed Xorg dummy display and a locally extracted Debian Xvfb
+executable were tried with TCP disabled. Both reported "Cannot establish any
+listening sockets". A local AF_UNIX socket bind probe returned "Operation
+not permitted". No display was exposed externally. The real Tk smoke script
+is included, but its map/input assertions were not executed successfully.
+
+The installed application separately verified that a missing display is
+reported as desktop_display_unavailable and that it does not create the
+workspace database in this failure path. This verifies fail-closed startup,
+not visible UI or tray behavior.

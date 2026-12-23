@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tl-desktop-notes"
+version = "0.1.0"
+description = "Offline desktop notes with native Thirsty-Lang governance"
+requires-python = ">=3.11"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["thirsty-lang==0.9.25"]
+
+[project.optional-dependencies]
+tray = ["pystray==0.19.5", "Pillow>=11,<13"]
+
+[project.scripts]
+tl-notes = "tl_desktop.cli:main"
+
+[tool.setuptools.package-data]
+tl_desktop = ["*.thirsty", "*.tarl"]

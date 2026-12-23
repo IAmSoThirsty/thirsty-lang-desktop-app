@@ -1,0 +1,475 @@
+[
+  {
+    "schema": "FLS-1",
+    "id": "TL-DESKTOPAPP-0001",
+    "repository": "IAmSoThirsty/thirsty-lang-desktop-app",
+    "owner": "Thirsty",
+    "title": "Notes and search",
+    "contract": "Create, save, reopen, and search real SQLite notes via the native Thirsty-Lang gate. Revision conflicts never overwrite saved edits.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "bda30fdf52bf40fe14486e2d465b63a468d6ffe3",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.DESKTOP.LIFECYCLE",
+        "expected": "Fresh commands create, revise, search and reopen a note; a stale revision cannot change it.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DESKTOPAPP-0002",
+    "repository": "IAmSoThirsty/thirsty-lang-desktop-app",
+    "owner": "Thirsty",
+    "title": "Runtime authorization and atomic audit",
+    "contract": "The real Thirsty-Lang runtime validates fields; rejected decisions do not write notes, and a failed audit insert rolls back the note transaction.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "bda30fdf52bf40fe14486e2d465b63a468d6ffe3",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.DESKTOP.RUNTIME-DENIAL-AND-AUDIT-FAILURE",
+        "expected": "Invalid note is denied and a failing audit trigger leaves both tables unchanged.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DESKTOPAPP-0003",
+    "repository": "IAmSoThirsty/thirsty-lang-desktop-app",
+    "owner": "Thirsty",
+    "title": "External file effect and local locking",
+    "contract": "A single exact approved path may be used per invocation. Linked targets are refused; export will not replace a destination. A second process cannot open the workspace concurrently.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "bda30fdf52bf40fe14486e2d465b63a468d6ffe3",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.DESKTOP.EXTERNAL-FILE-APPROVAL",
+        "expected": "A denial leaves the external target absent; a matched grant permits create-only export and import.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.DESKTOP.SYMLINK-AND-LOCK",
+        "expected": "A second workspace process and a symlink read fail closed.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DESKTOPAPP-0004",
+    "repository": "IAmSoThirsty/thirsty-lang-desktop-app",
+    "owner": "Thirsty",
+    "title": "Offline storage updates, backup and recovery",
+    "contract": "Local schema detection does not download code. Migration preserves the prior snapshot and schema changes roll back together. Restore is explicit.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "bda30fdf52bf40fe14486e2d465b63a468d6ffe3",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.DESKTOP.OFFLINE-SCHEMA-MIGRATION-AND-RESTORE",
+        "expected": "Version-1 data survives migration; restore requires approval, and recovery preserves the older note.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.DESKTOP.FAILED-SCHEMA-ROLLBACK",
+        "expected": "A broken migration leaves the old schema and verified copy intact.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DESKTOPAPP-0005",
+    "repository": "IAmSoThirsty/thirsty-lang-desktop-app",
+    "owner": "Thirsty",
+    "title": "Linux wheel and shared host registration",
+    "contract": "A clean Linux package exposes the entry point and a HAP-1 registration and outcome format.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "bda30fdf52bf40fe14486e2d465b63a468d6ffe3",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.DESKTOP.PACKAGE-BOUNDARIES-AND-REGISTRATION",
+        "expected": "Installed launcher exposes roles and fails without opening a database when the display cannot be created.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DESKTOPAPP-0006",
+    "repository": "IAmSoThirsty/thirsty-lang-desktop-app",
+    "owner": "Thirsty",
+    "title": "Tk window and keyboard input",
+    "contract": "Actual Tk widgets are implemented. Layout, input and visible save/reopen are not verified without a local display server.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "bda30fdf52bf40fe14486e2d465b63a468d6ffe3",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/smoke_gui.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.DESKTOP.GUI-SMOKE",
+        "expected": "Map a real window and save/reopen via real Tk input and widgets.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "linux-display",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DESKTOPAPP-0007",
+    "repository": "IAmSoThirsty/thirsty-lang-desktop-app",
+    "owner": "Thirsty",
+    "title": "Native system tray",
+    "contract": "An optional Linux pystray bridge exists; a real tray host and visible interactions remain unverified.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "bda30fdf52bf40fe14486e2d465b63a468d6ffe3",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.DESKTOP.TRAY-SMOKE",
+        "expected": "Verify icon, show action and safe fallback under a real Linux desktop session.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "linux-system-tray",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DESKTOPAPP-0008",
+    "repository": "IAmSoThirsty/thirsty-lang-desktop-app",
+    "owner": "Thirsty",
+    "title": "Windows and macOS packaging",
+    "contract": "Separate native Windows and macOS installers and smoke tests are not shipped or claimed. The current storage backend requires Linux.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "bda30fdf52bf40fe14486e2d465b63a468d6ffe3",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.DESKTOP.NATIVE-PACKAGES",
+        "expected": "Produce and exercise native packages on both named platforms.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "native-windows-macos",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DESKTOPAPP-0009",
+    "repository": "IAmSoThirsty/thirsty-lang-desktop-app",
+    "owner": "Thirsty",
+    "title": "Automatic remote application updates",
+    "contract": "Safe offline storage-migration and recovery are verified separately. Remote update transport, signed update activation and platform integration remain unimplemented.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "bda30fdf52bf40fe14486e2d465b63a468d6ffe3",
+        "locator": "README.md#features"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.DESKTOP.REMOTE-UPDATE",
+        "expected": "Verify signed updates from an approved local or remote publisher and activation rollback.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "remote-updater",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  }
+]

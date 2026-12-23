@@ -1,0 +1,131 @@
+{
+  "denied_create_receipt": {
+    "action": "write",
+    "adapter_id": "tl-notes",
+    "adapter_sha256": "0f0f9a19f159be7018785720953b32b05794e2db09c0cb6ba6235d2bd1c740ed",
+    "audit_ref": null,
+    "authority_ref": "local-workspace",
+    "canonical_resource": "private-notes-workspace",
+    "capability_id": "notes.create",
+    "decided_at_utc": "2026-12-23T01:28:09.198678+00:00",
+    "effect_state": "NOT_EXECUTED",
+    "input_sha256": "6c307f1f1848df3ac6e61c543d7a5213b2c6d3d4310a110782bccb03e434e8fd",
+    "policy_sha256": "b993a66ff88256f644794c009f05778631e3dc235235c88b63a991d5f4fe4c75",
+    "reason_code": "invalid_note",
+    "request_id": "2b3145561d94458296a157664ffc80f9",
+    "schema": "HAP-1",
+    "verdict": "DENY"
+  },
+  "profile": "linux-clean-install",
+  "registration": {
+    "adapter_id": "tl-notes",
+    "adapter_sha256": "0f0f9a19f159be7018785720953b32b05794e2db09c0cb6ba6235d2bd1c740ed",
+    "adapter_version": "0.1.0",
+    "declared_capabilities": [
+      {
+        "action": "write",
+        "capability_id": "notes.open",
+        "effect_class": "write",
+        "input_schema_ref": "contracts/workspace.md",
+        "max_bytes": 65536,
+        "output_schema_ref": "contracts/workspace.md",
+        "resource_selector": "private-notes-workspace",
+        "timeout_ms": 30000
+      },
+      {
+        "action": "read",
+        "capability_id": "notes.read",
+        "effect_class": "read",
+        "input_schema_ref": "contracts/workspace.md",
+        "max_bytes": 65536,
+        "output_schema_ref": "contracts/workspace.md",
+        "resource_selector": "private-notes-workspace",
+        "timeout_ms": 30000
+      },
+      {
+        "action": "read",
+        "capability_id": "notes.search",
+        "effect_class": "read",
+        "input_schema_ref": "contracts/workspace.md",
+        "max_bytes": 65536,
+        "output_schema_ref": "contracts/workspace.md",
+        "resource_selector": "private-notes-workspace",
+        "timeout_ms": 30000
+      },
+      {
+        "action": "write",
+        "capability_id": "notes.create",
+        "effect_class": "write",
+        "input_schema_ref": "contracts/workspace.md",
+        "max_bytes": 65536,
+        "output_schema_ref": "contracts/workspace.md",
+        "resource_selector": "private-notes-workspace",
+        "timeout_ms": 30000
+      },
+      {
+        "action": "write",
+        "capability_id": "notes.update",
+        "effect_class": "write",
+        "input_schema_ref": "contracts/workspace.md",
+        "max_bytes": 65536,
+        "output_schema_ref": "contracts/workspace.md",
+        "resource_selector": "private-notes-workspace",
+        "timeout_ms": 30000
+      },
+      {
+        "action": "write",
+        "capability_id": "notes.export",
+        "effect_class": "write",
+        "input_schema_ref": "contracts/workspace.md",
+        "max_bytes": 65536,
+        "output_schema_ref": "contracts/workspace.md",
+        "resource_selector": "operator-selected-file",
+        "timeout_ms": 30000
+      },
+      {
+        "action": "read",
+        "capability_id": "notes.import",
+        "effect_class": "read",
+        "input_schema_ref": "contracts/workspace.md",
+        "max_bytes": 65536,
+        "output_schema_ref": "contracts/workspace.md",
+        "resource_selector": "operator-selected-file",
+        "timeout_ms": 30000
+      },
+      {
+        "action": "write",
+        "capability_id": "notes.backup",
+        "effect_class": "write",
+        "input_schema_ref": "contracts/workspace.md",
+        "max_bytes": 65536,
+        "output_schema_ref": "contracts/workspace.md",
+        "resource_selector": "private-notes-workspace",
+        "timeout_ms": 30000
+      },
+      {
+        "action": "write",
+        "capability_id": "notes.restore",
+        "effect_class": "write",
+        "input_schema_ref": "contracts/workspace.md",
+        "max_bytes": 65536,
+        "output_schema_ref": "contracts/workspace.md",
+        "resource_selector": "private-notes-workspace",
+        "timeout_ms": 30000
+      },
+      {
+        "action": "write",
+        "capability_id": "notes.migrate",
+        "effect_class": "write",
+        "input_schema_ref": "contracts/workspace.md",
+        "max_bytes": 65536,
+        "output_schema_ref": "contracts/workspace.md",
+        "resource_selector": "private-notes-workspace",
+        "timeout_ms": 30000
+      }
+    ],
+    "host_profile": "linux-offline-desktop",
+    "owner": "Thirsty's Projects LLC",
+    "schema": "HAP-1"
+  },
+  "schema_validation": "PASS"
+}

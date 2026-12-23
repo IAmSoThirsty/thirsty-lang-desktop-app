@@ -1,0 +1,32 @@
+Run profile: linux-clean-install
+Host: Linux x86_64 / Python 3.12.16
+Candidate: tl-desktop-notes 0.1.0
+Published wheel SHA-256: 6baa99ed532b70e09182b55face8d7846a7212baf2d4d28d18fa7c5355d0bad0
+Tagged release commit: 980cd7b38e96d607b7a4a3f8846957814abf1daf
+Corpus freeze SHA-256: d8fe4cc6fc1d5f28ff64a1b627b9c2d03ea21f7d89a59e58053c11aa508e0c55
+
+PASS PROD.DESKTOP.LIFECYCLE
+PASS PROD.DESKTOP.RUNTIME-DENIAL-AND-AUDIT-FAILURE
+PASS PROD.DESKTOP.EXTERNAL-FILE-APPROVAL
+PASS PROD.DESKTOP.SYMLINK-AND-LOCK
+PASS PROD.DESKTOP.OFFLINE-SCHEMA-MIGRATION-AND-RESTORE
+PASS PROD.DESKTOP.FAILED-SCHEMA-ROLLBACK
+PASS PROD.DESKTOP.PACKAGE-BOUNDARIES-AND-REGISTRATION
+7/7 passed
+
+Fresh install: pip check and installed entry point --help passed.
+Candidate wheel SHA-256: 953473a4fd50a1cc539fdf6c50ca61b594269bdb05ca48d57114baaf127bfaed
+
+Verified file SHA-256:
+c41d2fa2fe7be29d826b714909a317da6518e236004cea95d49b73e024c3b452  pyproject.toml
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  src/tl_desktop/__init__.py
+33f2c545f42a001f3e66d1ba9432a641cee46f7c6677d63a038c26d7c6cd2e6f  src/tl_desktop/cli.py
+b993a66ff88256f644794c009f05778631e3dc235235c88b63a991d5f4fe4c75  src/tl_desktop/rules.tarl
+c34877fade562fa55ce6ae792080ded4fa9a0fc228721597345dd0d2cf5b93a7  src/tl_desktop/rules.thirsty
+0f0f9a19f159be7018785720953b32b05794e2db09c0cb6ba6235d2bd1c740ed  src/tl_desktop/store.py
+c401d4a47b55caa903e223b86d3b88187f99429921afce50104dad42c6177506  src/tl_desktop/ui.py
+64959ca7b32ebf252855e1549e0c430e002fc352484ab437519d8bb8b7676afe  tests/smoke_gui.py
+c64c0c517085813f047643d670207fa182418df27a0a4791c72221a8a893593a  tests/verify.py
+
+Actual Linux storage/CLI tests only. Xorg and Xvfb could not establish local display sockets.
+Real window input, tray, Windows/macOS packages, and remote application updates remain unverified.

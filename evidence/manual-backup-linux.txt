@@ -1,0 +1,2 @@
+PASS installed backup denial: no recovery file without approval.
+PASS installed approved backup: actual recovery snapshot with one expected note and SQLite quick_check ok.

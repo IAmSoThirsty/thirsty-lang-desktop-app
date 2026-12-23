@@ -1,0 +1,51 @@
+module desktop_notes: governed
+import "thirst::json" as json
+import "thirst::collections" as c
+import "thirst::text" as text
+
+glass ok(req) { return {"action":req.op,"reason":"approved"} }
+glass refuse(reason) { return {"action":"deny","reason":reason} }
+glass checked_note(req) {
+    thirsty (c.kind(req.title) != "string" or c.kind(req.body) != "string") { return refuse("invalid_note") }
+    drink title = text.trim(req.title)
+    thirsty (length(title) < 1 or length(title) > 100 or length(req.body) > 8000 or not req.safe_encoding) {
+        return refuse("invalid_note")
+    }
+    thirsty (req.op == "update" and (c.kind(req.rev) != "int" or req.rev < 1 or not req.valid_id)) {
+        return refuse("invalid_revision")
+    }
+    return {"action":req.op,"reason":"approved","title":title}
+}
+glass decide(req) {
+    thirsty (req.op == "create" or req.op == "update") { return checked_note(req) }
+    thirsty (req.op == "read") {
+        thirsty (req.valid_id) { return ok(req) }
+        return refuse("invalid_id")
+    }
+    thirsty (req.op == "search") {
+        thirsty (c.kind(req.query) == "string" and length(req.query) <= 100 and req.safe_encoding) { return ok(req) }
+        return refuse("invalid_query")
+    }
+    thirsty (req.op == "export" or req.op == "import") {
+        thirsty (not req.exact_file_grant or req.path_sha256 != req.grant_sha256) { return refuse("approval_required") }
+        thirsty (not req.safe_path) { return refuse("unsafe_path") }
+        thirsty (req.op == "export" and not req.valid_id) { return refuse("invalid_id") }
+        return ok(req)
+    }
+    thirsty (req.op == "open") {
+        thirsty (req.valid_workspace) { return ok(req) }
+        return refuse("unsafe_workspace")
+    }
+    thirsty (req.op == "migrate") {
+        thirsty (req.from_schema == 1 and req.to_schema == 2) { return ok(req) }
+        return refuse("unsupported_schema")
+    }
+    thirsty (req.op == "backup" or req.op == "restore") {
+        thirsty (req.approved) { return ok(req) }
+        return refuse("approval_required")
+    }
+    return refuse("unknown_operation")
+}
+drink mut wire: String
+sip wire
+pour json.stringify(decide(json.parse(wire)))
